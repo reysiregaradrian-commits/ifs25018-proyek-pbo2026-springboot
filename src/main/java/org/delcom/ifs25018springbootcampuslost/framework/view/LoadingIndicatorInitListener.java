@@ -30,6 +30,7 @@ import java.util.Locale;
 @Component
 public class LoadingIndicatorInitListener implements VaadinServiceInitListener, Filter {
 
+    private static final String SCRIPT_TAG = "script";
     private static final String INLINE_CUSTOM_CSS = loadCustomCss();
 
     private static String loadCustomCss() {
@@ -132,7 +133,7 @@ public class LoadingIndicatorInitListener implements VaadinServiceInitListener, 
         }
         Element head = document.head();
         // Terapkan mode gelap sebelum halaman digambar agar tidak berkedip
-        head.prependChild(new Element("script").appendChild(new DataNode(
+        head.prependChild(new Element(SCRIPT_TAG).appendChild(new DataNode(
                 "try{if(localStorage.getItem('cl-theme')==='dark'){"
                         + "document.documentElement.setAttribute('data-cl-theme','dark');}}catch(e){}")));
         if (head.selectFirst("title") == null) {
@@ -247,7 +248,7 @@ public class LoadingIndicatorInitListener implements VaadinServiceInitListener, 
             card.appendElement("p").attr("id", "app-fcp-sub").text(shellSub);
             body.prependChild(shell);
         }
-        Element a11yScript = new Element("script").attr("type", "text/javascript").appendChild(new DataNode(
+        Element a11yScript = new Element(SCRIPT_TAG).attr("type", "text/javascript").appendChild(new DataNode(
                 "(function(){"
                         + "function ensureStatusLandmark(){"
                         + "var region=document.getElementById('app-status-landmark');"
@@ -327,7 +328,7 @@ public class LoadingIndicatorInitListener implements VaadinServiceInitListener, 
                         + "})();"
         ));
         body.appendChild(a11yScript);
-        Element a11yFixScript = new Element("script").attr("type", "text/javascript").appendChild(new DataNode(
+        Element a11yFixScript = new Element(SCRIPT_TAG).attr("type", "text/javascript").appendChild(new DataNode(
                 "(function(){"
                         + "var timer=0;"
                         + "var FOCUS='a[href],button,input,select,textarea,[tabindex],vaadin-button,vaadin-text-field,vaadin-select,vaadin-menu-bar';"
