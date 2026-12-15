@@ -327,5 +327,35 @@ public class LoadingIndicatorInitListener implements VaadinServiceInitListener, 
                         + "})();"
         ));
         body.appendChild(a11yScript);
+        Element a11yFixScript = new Element("script").attr("type", "text/javascript").appendChild(new DataNode(
+                "(function(){"
+                        + "var timer=0;"
+                        + "var FOCUS='a[href],button,input,select,textarea,[tabindex],vaadin-button,vaadin-text-field,vaadin-select,vaadin-menu-bar';"
+                        + "function fix(){"
+                        + "timer=0;"
+                        + "var bars=document.getElementsByTagName('vaadin-menu-bar');"
+                        + "for(var i=0;i<bars.length;i++){"
+                        + "var base=bars[i].getAttribute('aria-label')||'Menu';"
+                        + "var btns=bars[i].querySelectorAll('vaadin-menu-bar-button');"
+                        + "for(var j=0;j<btns.length;j++){"
+                        + "if(!btns[j].getAttribute('aria-label')){btns[j].setAttribute('aria-label',base);}"
+                        + "}"
+                        + "}"
+                        + "var els=document.querySelectorAll('div,section,ul,vaadin-scroller,vaadin-vertical-layout,vaadin-horizontal-layout');"
+                        + "for(var k=0;k<els.length;k++){"
+                        + "var el=els[k];"
+                        + "if(el.hasAttribute('tabindex')){continue;}"
+                        + "var cs=getComputedStyle(el);"
+                        + "var sy=(cs.overflowY==='auto'||cs.overflowY==='scroll')&&el.scrollHeight>el.clientHeight+1;"
+                        + "var sx=(cs.overflowX==='auto'||cs.overflowX==='scroll')&&el.scrollWidth>el.clientWidth+1;"
+                        + "if((sy||sx)&&!el.querySelector(FOCUS)){el.setAttribute('tabindex','0');}"
+                        + "}"
+                        + "}"
+                        + "function schedule(){if(!timer){timer=setTimeout(fix,300);}}"
+                        + "if(document.body){new MutationObserver(schedule).observe(document.body,{childList:true,subtree:true});}"
+                        + "schedule();"
+                        + "})();"
+        ));
+        body.appendChild(a11yFixScript);
     }
 }

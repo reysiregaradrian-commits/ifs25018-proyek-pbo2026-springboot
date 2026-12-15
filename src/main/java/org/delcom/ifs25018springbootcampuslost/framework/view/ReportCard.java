@@ -5,7 +5,7 @@ import com.vaadin.flow.component.button.ButtonVariant;
 import com.vaadin.flow.component.contextmenu.MenuItem;
 import com.vaadin.flow.component.contextmenu.SubMenu;
 import com.vaadin.flow.component.html.Div;
-import com.vaadin.flow.component.html.H3;
+import com.vaadin.flow.component.html.H2;
 import com.vaadin.flow.component.html.Image;
 import com.vaadin.flow.component.html.Span;
 import com.vaadin.flow.component.menubar.MenuBar;
@@ -86,7 +86,7 @@ final class ReportCard {
         Span category = new Span(report.getCategory().getLabel());
         category.addClassName("rcard-cat");
 
-        H3 title = new H3(report.getItemName());
+        H2 title = new H2(report.getItemName());
         title.addClassName("rcard-title");
         title.addClickListener(e -> actions.detail().run());
 
