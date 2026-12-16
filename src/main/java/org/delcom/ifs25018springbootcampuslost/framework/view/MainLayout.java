@@ -245,7 +245,7 @@ public class MainLayout extends AppLayout implements BeforeEnterObserver, AfterN
         link.add(icon, text);
         link.addClassName("nav-link");
 
-        navEntries.add(new NavEntry(link, icon, text, matchPrefixes));
+        navEntries.add(new NavEntry(link, icon, text, List.of(matchPrefixes)));
         return link;
     }
 
@@ -307,7 +307,7 @@ public class MainLayout extends AppLayout implements BeforeEnterObserver, AfterN
         return row;
     }
 
-    private record NavEntry(RouterLink link, Component icon, Span text, String[] prefixes) {
+    private record NavEntry(RouterLink link, Component icon, Span text, List<String> prefixes) {
         boolean matches(String path) {
             String cleaned = path == null ? "" : path.trim();
             for (String prefix : prefixes) {

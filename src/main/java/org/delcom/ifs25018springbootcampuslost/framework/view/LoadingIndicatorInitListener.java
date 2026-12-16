@@ -39,12 +39,31 @@ public class LoadingIndicatorInitListener implements VaadinServiceInitListener, 
                 return "";
             }
             String raw = new String(in.readAllBytes(), StandardCharsets.UTF_8);
-            return raw.replaceAll("/\\*[^*]*\\*+(?:[^/*][^*]*\\*+)*/", "")
+            return stripComments(raw)
                     .replaceAll("\\s+", " ")
                     .trim();
         } catch (IOException e) {
             return "";
         }
+    }
+
+    private static String stripComments(String raw) {
+        StringBuilder out = new StringBuilder(raw.length());
+        int pos = 0;
+        while (pos < raw.length()) {
+            int start = raw.indexOf("/*", pos);
+            if (start < 0) {
+                out.append(raw, pos, raw.length());
+                break;
+            }
+            out.append(raw, pos, start);
+            int end = raw.indexOf("*/", start + 2);
+            if (end < 0) {
+                break;
+            }
+            pos = end + 2;
+        }
+        return out.toString();
     }
 
     @Override
