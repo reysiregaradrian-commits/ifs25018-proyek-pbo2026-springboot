@@ -50,18 +50,16 @@ public class LoadingIndicatorInitListener implements VaadinServiceInitListener, 
     private static String stripComments(String raw) {
         StringBuilder out = new StringBuilder(raw.length());
         int pos = 0;
-        while (pos < raw.length()) {
+        while (pos >= 0 && pos < raw.length()) {
             int start = raw.indexOf("/*", pos);
+            int end = start < 0 ? -1 : raw.indexOf("*/", start + 2);
             if (start < 0) {
                 out.append(raw, pos, raw.length());
-                break;
+                pos = -1;
+            } else {
+                out.append(raw, pos, start);
+                pos = end < 0 ? -1 : end + 2;
             }
-            out.append(raw, pos, start);
-            int end = raw.indexOf("*/", start + 2);
-            if (end < 0) {
-                break;
-            }
-            pos = end + 2;
         }
         return out.toString();
     }
